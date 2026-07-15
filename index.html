@@ -599,6 +599,12 @@
 
       // Populate text
       pillarPanelText.innerHTML = data.content;
+      
+      // Hide CTA for Growth (Coaching) pillar
+      const cta = document.querySelector('.pillar-panel-cta');
+      if (cta) {
+        cta.style.display = pillarId === '1' ? 'none' : 'block';
+      }
 
       // Position the arrow
       const btnRect = triggerBtn.getBoundingClientRect();
