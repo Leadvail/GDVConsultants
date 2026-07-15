@@ -462,6 +462,7 @@
   function openChemModal() {
     chemModal.hidden = false;
     chemModal.setAttribute('aria-hidden', 'false');
+    chemModal.classList.add('active');
     document.body.style.overflow = 'hidden';
   }
 
@@ -469,9 +470,12 @@
   if (navChemBtn && chemModal) navChemBtn.addEventListener('click', openChemModal);
 
   function closeChemModal() {
-    chemModal.hidden = true;
-    chemModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+    chemModal.classList.remove('active');
+    setTimeout(() => {
+      chemModal.hidden = true;
+      chemModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }, 300); // match CSS transition duration
   }
 
   if (chemClose) chemClose.addEventListener('click', closeChemModal);
