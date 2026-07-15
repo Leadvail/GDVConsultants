@@ -335,6 +335,14 @@
         border-top: 1px solid rgba(255,255,255,0.1) !important;
       }
     }
+    /* Profile Page Header Overrides */
+    .nav-inner {
+      height: 60px !important;
+    }
+    .nav-logo img {
+      height: 40px !important;
+      width: auto !important;
+    }
   </style>
 </head>
 <body>
@@ -343,10 +351,11 @@
   <header id="main-header" role="banner" class="scrolled" style="padding: 4px 0;">
     <div class="container">
       <nav class="nav-inner" aria-label="Main navigation">
-        <a href="index.html" class="nav-logo" aria-label="GDV Consultants Home" style="display:flex; align-items:center; text-decoration: none;">
+        <a href="index.html" class="nav-logo" aria-label="GDV Consultants Home" style="display:flex; align-items:center; gap: 12px; text-decoration: none;">
           <div class="nav-logo-img-wrap">
-            <img src="images/gdv_mark.png" alt="GDV Consultants" width="40" height="40" style="object-fit: contain;" />
+            <img src="images/gdv_mark.png" alt="GDV Consultants" />
           </div>
+          <span style="color: var(--amber); font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; letter-spacing: 0.05em; padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.2); text-transform: uppercase;">Andy Vaillant - Coaching</span>
         </a>
         <div class="nav-menu-group" id="nav-menu-group">
           <ul class="nav-links" id="nav-links" role="list">
