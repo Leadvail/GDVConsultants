@@ -45,7 +45,10 @@
   --font-display: 'Outfit', sans-serif;
 }
 
-html { scroll-behavior: smooth; }
+html { 
+  scroll-behavior: smooth;
+  scroll-padding-top: 170px;
+}
 
 body {
   font-family: var(--font-main);
