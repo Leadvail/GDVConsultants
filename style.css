@@ -1511,3 +1511,125 @@ ul { list-style: none; }
   overflow: hidden;
   line-height: 0;
 }
+
+/* ── PROFILE PAGES ───────────────────────────── */
+.profile-section {
+  padding: 180px 0 80px; /* Leave room for fixed header */
+  background: var(--white);
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+@media (min-width: 992px) {
+  .profile-grid {
+    grid-template-columns: 340px 1fr;
+    gap: 64px;
+  }
+}
+
+.profile-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.profile-image-wrap {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  background: var(--navy);
+}
+
+.qualifications-card {
+  background: var(--white);
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  border-left: 4px solid var(--amber);
+}
+
+.qualifications-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--navy);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.qual-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  color: var(--navy);
+  line-height: 1.5;
+}
+
+.qual-item:last-child {
+  margin-bottom: 0;
+}
+
+.qual-icon {
+  color: var(--amber);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.profile-content h1 {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  color: var(--navy);
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.profile-role {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--amber);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 24px;
+}
+
+.profile-bio {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-body);
+}
+
+.profile-bio p {
+  margin-bottom: 20px;
+}
+
+.profile-bio strong {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.profile-bio .highlight-text {
+  color: var(--amber-dark);
+  font-weight: 700;
+}
+
+.profile-quote {
+  background: #f7f9fc;
+  border-left: 4px solid var(--navy);
+  padding: 24px 32px;
+  margin: 32px 0;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--text-body);
+  border-radius: 0 8px 8px 0;
+}
+
+.profile-cta {
+  margin-top: 40px;
+}

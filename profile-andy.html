@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GDV Consultants HUB - Media and thought-leadership repository for high-reliability organisations." />
+  <title>Andy Vaillant | GDV Consultants</title>
+  
+  <link rel="icon" type="image/png" href="images/favicon.PNG" />
+  <link rel="shortcut icon" type="image/png" href="images/favicon.PNG" />
+  <link rel="apple-touch-icon" href="images/favicon.PNG" />
+  
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* HUB Specific Styles */
+
+    /* ── HERO SHOWCASE ────────────────── */
+    .hub-hero {
+      padding: 160px 0 80px;
+      background: var(--off-white);
+      text-align: center;
+      position: relative;
+    }
+    
+    .hub-hero-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .hub-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 40px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hub-video-placeholder {
+      max-width: 1000px;
+      margin: 0 auto;
+      aspect-ratio: 16 / 9;
+      background: #e2e8f0;
+      border-radius: var(--radius-xl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    
+    .hub-video-placeholder:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .hub-video-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(13,27,75,0.05), rgba(13,27,75,0.15));
+    }
+
+    .hub-play-btn {
+      width: 80px;
+      height: 80px;
+      background: var(--teal);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(26,188,176,0.4);
+      z-index: 1;
+      transition: transform var(--transition);
+    }
+
+    .hub-video-placeholder:hover .hub-play-btn {
+      transform: scale(1.1);
+    }
+
+    .hub-play-btn svg {
+      width: 32px;
+      height: 32px;
+      fill: var(--white);
+      margin-left: 4px; /* Optical alignment for play triangle */
+    }
+
+    /* ── FILTER CONTROLS ──────────────── */
+    .hub-filters {
+      padding: 40px 0;
+      background: var(--off-white);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      text-align: center;
+    }
+
+    .filter-group {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--white);
+      border: 1px solid rgba(13,27,75,0.1);
+      color: var(--text-body);
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: var(--font-body);
+    }
+
+    .filter-btn:hover {
+      border-color: rgba(13,27,75,0.2);
+      color: var(--navy);
+    }
+
+    .filter-btn.active {
+      background: var(--teal);
+      color: var(--white);
+      border-color: var(--teal);
+      box-shadow: 0 4px 12px rgba(26,188,176,0.3);
+    }
+
+    /* ── CORE CONTENT GRID ────────────── */
+    .hub-content {
+      padding: 80px 0;
+      background: var(--white);
+    }
+
+    .hub-row {
+      margin-bottom: 64px;
+      scroll-margin-top: 180px;
+    }
+    
+    .hub-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .hub-row-header {
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hub-row-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+
+    .media-card {
+      background: var(--white);
+      border: 1px solid rgba(13,27,75,0.08);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .media-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .media-thumb {
+      background: #f1f5f9;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 24px 24px 0 24px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .media-thumb svg {
+      width: 48px;
+      height: 48px;
+      color: rgba(13,27,75,0.2);
+    }
+
+    .media-body {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .media-tag {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+    
+    .tag-yellow { color: var(--amber-dark); }
+    .tag-teal { color: var(--teal-dark); }
+
+    .media-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--navy);
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    .media-desc {
+      color: var(--text-body);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    .media-link {
+      font-weight: 700;
+      color: var(--teal);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .media-link:hover {
+      color: var(--teal-dark);
+    }
+    
+    .media-link svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.2s;
+    }
+
+    .media-link:hover svg {
+      transform: translateX(4px);
+    }
+
+    /* ── BOTTOM CTA ───────────────────── */
+    .hub-cta {
+      background: var(--navy);
+      padding: 80px 0;
+      text-align: center;
+      color: var(--white);
+    }
+
+    .hub-cta-title {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .hub-cta-desc {
+      font-size: 1.15rem;
+      max-width: 700px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.8);
+    }
+
+    @media (max-width: 768px) {
+      .hub-grid { grid-template-columns: 1fr; }
+      .hub-row-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .hub-hero-title { font-size: 2rem; }
+    }
+
+    /* Custom Header overrides for HUB */
+    #main-header {
+      background: var(--navy) !important;
+      border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+    }
+    #main-header.scrolled {
+      box-shadow: 0 4px 24px rgba(0,0,0,0.3) !important;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.7) !important;
+    }
+    .nav-links a:hover {
+      color: var(--white) !important;
+      background: transparent !important;
+    }
+    .nav-links a.active {
+      color: var(--amber) !important;
+      background: transparent !important;
+      position: relative;
+    }
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 14px;
+      right: 14px;
+      height: 2px;
+      background: var(--amber);
+    }
+    .nav-hamburger span {
+      background: var(--white) !important;
+    }
+    @media (max-width: 768px) {
+      .nav-menu-group.open {
+        background: var(--navy) !important;
+        border-top: 1px solid rgba(255,255,255,0.1) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="main-header" role="banner" class="scrolled">
+    <div class="container">
+      <nav class="nav-inner" aria-label="Main navigation">
+        <a href="index.html" class="nav-logo" aria-label="GDV Consultants Home" style="display:flex; align-items:center; gap: 12px; text-decoration: none;">
+          <div class="nav-logo-img-wrap">
+            <img src="images/gdv_hub_logo.png" alt="GDV Consultants" width="120" height="76" style="object-fit: contain;" />
+          </div>
+          <span style="color: var(--amber); font-family: var(--font-display); font-weight: 800; font-size: 1.8rem; letter-spacing: 0.05em; padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.2);">HUB</span>
+        </a>
+        <div class="nav-menu-group" id="nav-menu-group">
+          <ul class="nav-links" id="nav-links" role="list">
+            <li><a href="#podcasts">Podcasts</a></li>
+            <li><a href="#vlogs">Vlogs</a></li>
+            <li><a href="#blog">Blog</a></li>
+          </ul>
+          <div class="nav-cta" id="nav-cta-wrap">
+            <a href="index.html?contact=true" id="nav-cta-btn" class="btn btn-teal">Request a consultation</a>
+          </div>
+        </div>
+        
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  
+<section class="profile-section">
+  <div class="container">
+    <div class="profile-grid">
+      <!-- Sidebar -->
+      <aside class="profile-sidebar">
+        <div class="profile-image-wrap">
+          <img src="images/partner3_headshot.png" alt="Andy Vaillant" width="400" height="400" style="width:100%; height:auto;">
+        </div>
+        <div class="qualifications-card">
+          <h3>Qualifications</h3>
+          <div class="qual-item">
+            <svg class="qual-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+            <div>
+              <strong>Level 5 Coaching Apprenticeship</strong> – Distinction
+            </div>
+          </div>
+          <div class="qual-item">
+            <svg class="qual-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <div>
+              <strong>Accredited Bodies</strong> – Association for Coaching Member
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="profile-content">
+        <h1>Andy Vaillant</h1>
+        <div class="profile-role">Executive Coach</div>
+        <div class="profile-bio">
+          <p>It is a bit of a challenge to sum up a career that spans both the heat of emergency operations and the quiet, reflective space of executive coaching, but I think the link between them is actually quite simple: <span class="highlight-text">it is all about how people think when the pressure is on.</span></p>
+          <p>I have spent my career at the sharp end of incident command, training and assessing the leaders who have to make life-altering decisions in seconds. When you are operating in those high-stakes environments, you quickly realise that technical skill only gets you so far. The real difference-maker is human factors—the way our brains handle stress, the biases that creep into our judgement, and the way we communicate when everything is on the line. Through my work developing the Officer Development Programme and my transition into Level 5 coaching, I have found that the challenges faced by senior executives are remarkably similar to those faced by incident commanders. The "incidents" might look different—perhaps a boardroom crisis rather than a physical one—but the need for clarity, critical decision-making, and self-awareness remains the same.</p>
+          <div class="profile-quote">
+            "My approach to coaching isn't about giving you a textbook answer. It is about using my background in critical decision-making and human behaviours to help you unpick your own processes."
+          </div>
+          <p>I am interested in how you lead when you're uncomfortable, how you progress others, and how you build a resilient mindset that holds up under scrutiny.</p>
+          <p><strong>To be honest, I think true leadership development happens in that space between knowing what to do and actually being able to do it when it matters most. I am here to help you navigate that gap.</strong></p>
+        </div>
+        <div class="profile-cta">
+          <button class="btn btn-amber" id="chemistry-btn">Book Chemistry Call with Andy</button>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- Bespoke Modal for Chemistry Call -->
+<div class="modal-overlay" id="chemistry-modal" hidden aria-hidden="true">
+  <div class="modal-card">
+    <button class="modal-close" id="chemistry-modal-close" aria-label="Close modal">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div class="modal-header">
+      <h2>Book a Chemistry Call with Andy</h2>
+      <p>Let's discuss your leadership development needs and see if my coaching approach is the right fit.</p>
+    </div>
+    <form class="contact-form" name="andy-chemistry-call" method="POST" data-netlify="true">
+      <input type="hidden" name="form-name" value="andy-chemistry-call" />
+      <div class="form-group">
+        <label for="chem-name">Full Name <span class="required">*</span></label>
+        <input type="text" id="chem-name" name="full-name" required placeholder="Jane Doe" />
+      </div>
+      <div class="form-group">
+        <label for="chem-email">Email Address <span class="required">*</span></label>
+        <input type="email" id="chem-email" name="email" required placeholder="jane@company.com" />
+      </div>
+      <div class="form-group">
+        <label for="chem-org">Organisation</label>
+        <input type="text" id="chem-org" name="organisation" placeholder="Company Name" />
+      </div>
+      <div class="form-group">
+        <label for="chem-message">What are your primary goals for this call? <span class="required">*</span></label>
+        <textarea id="chem-message" name="message" rows="4" required placeholder="Tell me a bit about what you're looking to achieve..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-teal form-submit-btn">Request Call</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const chemBtn = document.getElementById('chemistry-btn');
+  const chemModal = document.getElementById('chemistry-modal');
+  const chemClose = document.getElementById('chemistry-modal-close');
+
+  if (chemBtn && chemModal) {
+    chemBtn.addEventListener('click', () => {
+      chemModal.hidden = false;
+      chemModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    });
+  }
+
+  function closeChemModal() {
+    chemModal.hidden = true;
+    chemModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  if (chemClose) chemClose.addEventListener('click', closeChemModal);
+  window.addEventListener('click', (e) => {
+    if (e.target === chemModal) closeChemModal();
+  });
+</script>
+
+<!-- FOOTER -->
+  <footer id="main-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo-col">
+          <div class="footer-logo-wrap">
+            <img src="images/Logo.PNG" alt="GDV Consultants" width="180" height="72" class="footer-logo-img" />
+          </div>
+          <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);max-width:200px;line-height:1.6;margin-top:4px;">
+            Empowering people. Driving growth. Building tomorrow.
+          </p>
+        </div>
+        <div class="footer-col" role="group">
+          <div class="footer-col-title">Quick Contact</div>
+          
+          <div class="footer-contact-item">
+            <a href="mailto:info@GDVConsultants.UK" style="color:rgba(255,255,255,0.75);">info@GDVConsultants.UK</a>
+          </div>
+        </div>
+        <div class="footer-col" role="navigation">
+          <div class="footer-col-title">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="index.html#who-we-are">About Us</a></li>
+            <li><a href="index.html#pillars">Services</a></li>
+            <li><a href="index.html?contact=true">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footer-year"></span> GDV Consultants. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  
+</body>
+</html>
