@@ -345,18 +345,16 @@
       <nav class="nav-inner" aria-label="Main navigation">
         <a href="index.html" class="nav-logo" aria-label="GDV Consultants Home" style="display:flex; align-items:center; gap: 12px; text-decoration: none;">
           <div class="nav-logo-img-wrap">
-            <img src="images/gdv_hub_logo.png" alt="GDV Consultants" width="120" height="76" style="object-fit: contain;" />
+            <img src="images/Logo.PNG" alt="GDV Consultants" width="120" height="76" style="object-fit: contain;" />
           </div>
-          <span style="color: var(--amber); font-family: var(--font-display); font-weight: 800; font-size: 1.8rem; letter-spacing: 0.05em; padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.2);">HUB</span>
+          <span style="color: var(--amber); font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; letter-spacing: 0.05em; padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.2);">EXECUTIVE COACHING</span>
         </a>
         <div class="nav-menu-group" id="nav-menu-group">
           <ul class="nav-links" id="nav-links" role="list">
-            <li><a href="#podcasts">Podcasts</a></li>
-            <li><a href="#vlogs">Vlogs</a></li>
-            <li><a href="#blog">Blog</a></li>
+            <li><a href="index.html">Home</a></li>
           </ul>
           <div class="nav-cta" id="nav-cta-wrap">
-            <a href="index.html?contact=true" id="nav-cta-btn" class="btn btn-teal">Request a consultation</a>
+            <button id="nav-chemistry-btn" class="btn btn-teal">Book a Chemistry Call</button>
           </div>
         </div>
         
@@ -449,16 +447,18 @@
 
 <script>
   const chemBtn = document.getElementById('chemistry-btn');
+  const navChemBtn = document.getElementById('nav-chemistry-btn');
   const chemModal = document.getElementById('chemistry-modal');
   const chemClose = document.getElementById('chemistry-modal-close');
 
-  if (chemBtn && chemModal) {
-    chemBtn.addEventListener('click', () => {
-      chemModal.hidden = false;
-      chemModal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    });
+  function openChemModal() {
+    chemModal.hidden = false;
+    chemModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
   }
+
+  if (chemBtn && chemModal) chemBtn.addEventListener('click', openChemModal);
+  if (navChemBtn && chemModal) navChemBtn.addEventListener('click', openChemModal);
 
   function closeChemModal() {
     chemModal.hidden = true;
