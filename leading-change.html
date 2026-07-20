@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Leading Change - A One-Day Masterclass in Navigating Organisational Shifts by GDV Consultants." />
+  <title>Leading Change | GDV Consultants</title>
+  
+  <link rel="icon" type="image/png" href="images/favicon.PNG" />
+  <link rel="shortcut icon" type="image/png" href="images/favicon.PNG" />
+  <link rel="apple-touch-icon" href="images/favicon.PNG" />
+  
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Course Specific Styles on top of global style.css */
+    .course-hero {
+      padding: 160px 0 80px;
+      background: var(--off-white);
+      text-align: center;
+      position: relative;
+    }
+    
+    .course-hero-badge {
+      display: inline-block;
+      background: rgba(26,188,176,0.15);
+      color: var(--teal-dark);
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .course-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+
+    .course-hero p.subtitle {
+      font-size: 1.25rem;
+      color: var(--text-body);
+      max-width: 700px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+    
+    .course-hero .btn-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .course-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .course-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+
+    .card-amber::before { background: var(--amber-grad); }
+    .card-teal::before { background: var(--teal-grad); }
+    
+    .course-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .card-amber h3 { color: var(--amber-dark); }
+    .card-teal h3 { color: var(--teal-dark); }
+
+    .course-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .course-list li {
+      font-size: 1.1rem;
+      color: var(--text-body);
+      margin-bottom: 16px;
+      padding-left: 32px;
+      position: relative;
+      font-weight: 500;
+    }
+
+    .course-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 2px;
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .card-amber .course-list li::before {
+      content: '×';
+      color: var(--amber);
+      font-size: 1.4rem;
+      top: -2px;
+    }
+
+    .overview-section {
+      padding: 80px 0;
+      background: var(--white);
+    }
+    
+    .overview-box {
+      border: 2px solid rgba(13,27,75,0.1);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    
+    .overview-stat {
+      background: var(--off-white);
+      padding: 24px;
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+    
+    .overview-stat .label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    
+    .overview-stat .val {
+      font-size: 1.1rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    
+    .outcomes-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    
+    .outcome-item {
+      background: var(--off-white);
+      padding: 24px;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--navy);
+    }
+    
+    .outcome-item h4 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+    
+    .outcome-item p {
+      font-size: 0.95rem;
+      margin: 0;
+      color: var(--text-body);
+    }
+    
+    .why-gdv-section {
+      padding: 80px 0;
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .why-gdv-section .section-title {
+      color: var(--white);
+    }
+    
+    .why-gdv-text {
+      font-size: 1.15rem;
+      max-width: 800px;
+      margin: 0 auto 32px;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.9);
+    }
+    
+    .why-gdv-roles {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    
+    .role-badge {
+      background: rgba(255,255,255,0.1);
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    
+    .quote-block {
+      font-size: 1.5rem;
+      font-family: var(--font-display);
+      color: var(--amber);
+      font-style: italic;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cta-section {
+      padding: 80px 0;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      text-align: center;
+      color: var(--white);
+      scroll-margin-top: 100px;
+    }
+    
+    .cta-section h2 {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      margin-bottom: 24px;
+    }
+    
+    .cta-section p {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 16px;
+      line-height: 1.6;
+    }
+    
+    .cta-investment {
+      display: inline-block;
+      background: rgba(0,0,0,0.15);
+      padding: 16px 32px;
+      border-radius: var(--radius-md);
+      margin: 24px 0 32px;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+      .course-grid { grid-template-columns: 1fr; }
+      .overview-grid { grid-template-columns: 1fr; }
+      .outcomes-list { grid-template-columns: 1fr; }
+      .why-gdv-roles { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="main-header" role="banner" class="scrolled">
+    <div class="container">
+      <nav class="nav-inner" aria-label="Main navigation">
+        <a href="index.html" class="nav-logo" aria-label="GDV Consultants Home">
+          <div class="nav-logo-img-wrap">
+            <img src="images/Logo.PNG" alt="GDV Consultants — People Development" width="200" height="96" />
+          </div>
+        </a>
+        <div class="nav-menu-group" id="nav-menu-group">
+          <ul class="nav-links" id="nav-links" role="list">
+            <li><a href="index.html#hero">Home</a></li>
+            <li><a href="index.html#who-we-are">About Us</a></li>
+            <li><a href="index.html#pillars">Services</a></li>
+            <li><a href="index.html#partners">Careers</a></li>
+            <li><a href="hub.html">HUB</a></li>
+            <li><a href="index.html?contact=true">Contact</a></li>
+          </ul>
+          <div class="nav-cta" id="nav-cta-wrap">
+            <a href="#contact-modal" id="nav-cta-btn" class="btn btn-teal">Request a consultation</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="course-hero">
+    <div class="container">
+      <div class="course-hero-badge">People Development</div>
+      <h1 class="fade-up">Leading Change</h1>
+      <p class="subtitle fade-up">A One-Day Masterclass in Navigating Organisational Shifts</p>
+      <div class="btn-group fade-up">
+        <a href="#consultation" class="btn btn-teal">Book Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAVE DIVIDER -->
+  <div class="section-wave" aria-hidden="true" style="margin-top:-2px;">
+    <svg viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,50 C480,0 960,70 1440,20 L1440,0 L0,0 Z" fill="#ffffff"/>
+    </svg>
+  </div>
+
+  <!-- CHALLENGE & SOLUTION GRID -->
+  <section class="overview-section" style="padding-top:20px;">
+    <div class="container">
+      <div class="course-grid">
+        <!-- Challenge Card -->
+        <div class="course-card card-amber fade-up">
+          <h3>The Challenge</h3>
+          <ul class="course-list">
+            <li>Resistance to new processes</li>
+            <li>Plummeting morale during transitions</li>
+            <li>Change fatigue</li>
+            <li>Misaligned team priorities</li>
+          </ul>
+        </div>
+        <!-- Solution Card -->
+        <div class="course-card card-teal fade-up" style="transition-delay: 0.1s;">
+          <h3>The Solution</h3>
+          <ul class="course-list">
+            <li>Kotter's change principles</li>
+            <li>Empathetic communication</li>
+            <li>Building change coalitions</li>
+            <li>Anchoring new cultures</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKSHOP OVERVIEW -->
+  <section class="overview-section" style="padding-top: 0;">
+    <div class="container">
+      <div class="overview-box fade-up">
+        <h2 class="section-title" style="text-align: left; margin-bottom: 32px;">Workshop Overview</h2>
+        
+        <div class="overview-grid">
+          <div class="overview-stat">
+            <div class="label">Format</div>
+            <div class="val">1-Day Intensive<br><span style="font-size:0.85rem;font-weight:400;">In-Person (On-site or Off-site)</span></div>
+          </div>
+          <div class="overview-stat">
+            <div class="label">Audience</div>
+            <div class="val">Leaders, Managers, Team Leaders, Coaches, HR Professionals and Emerging Leaders</div>
+          </div>
+          <div class="overview-stat">
+            <div class="label">Capacity</div>
+            <div class="val">Up to 12 delegates<br><span style="font-size:0.85rem;font-weight:400;">(to ensure coaching depth and practical application)</span></div>
+          </div>
+        </div>
+
+        <h3 style="font-family: var(--font-display); color: var(--navy); margin-bottom: 20px;">Key Learning Outcomes</h3>
+        <div class="outcomes-list">
+          <div class="outcome-item">
+            <h4>Communicating the Vision</h4>
+            <p>Articulate the necessity of change in a way that gains team buy-in.</p>
+          </div>
+          <div class="outcome-item">
+            <h4>Managing Resistance</h4>
+            <p>Identify the root causes of pushback and address them constructively.</p>
+          </div>
+          <div class="outcome-item">
+            <h4>Anchoring Change</h4>
+            <p>Ensure new behaviours stick and don't regress to old habits under stress.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY GDV -->
+  <section class="why-gdv-section">
+    <div class="container">
+      <h2 class="section-title fade-up">Why GDV Consultants</h2>
+      <p class="why-gdv-text fade-up">GDV combines leadership development, executive coaching, behavioural science, difficult conversations expertise and human factors to help leaders communicate effectively when conversations matter most.</p>
+      
+      <div class="quote-block fade-up" style="margin-top: 40px;">
+        "We don't just teach conversations. We strengthen the communication muscles leaders rely on when it matters most."
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / CONSULTATION -->
+  <section class="cta-section" id="consultation">
+    <div class="container fade-up">
+      <h2>Free Consultation Prior to Booking</h2>
+      <p>GDV are dedicated to tailoring staff development to the organisation they serve. Before we deliver a single hour of training, we invest the time to understand your operational landscape.</p>
+      <p>We host a <strong>45-minute diagnostic session</strong> with your L&D or operations team to explore your specific risk profile and cultural challenges. This ensures that the subsequent masterclass is fully tailored to your organisation’s real-world needs.</p>
+      
+      <div class="cta-investment">
+        Investment: £1,000 + VAT (Introductory pilot session)
+      </div>
+      
+      <div>
+        <a href="#contact-modal" class="btn btn-amber">Book Your Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT MODAL -->
+  <div class="modal-overlay" id="contact-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close-btn" aria-label="Close modal">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      
+      <div class="modal-header">
+        <h2 id="modal-title">Request a Consultation</h2>
+        <p>Let's discuss how we can help develop your people and drive sustainable growth.</p>
+      </div>
+
+      <form class="contact-form" name="gdv-consultation" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="gdv-consultation" />
+        
+        <div class="form-group">
+          <label for="form-name-field">Full Name <span class="required">*</span></label>
+          <input type="text" id="form-name-field" name="full-name" required placeholder="Jane Doe" />
+        </div>
+        
+        <div class="form-group">
+          <label for="form-email">Email Address <span class="required">*</span></label>
+          <input type="email" id="form-email" name="email" required placeholder="jane@company.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="form-org">Organisation</label>
+          <input type="text" id="form-org" name="organisation" placeholder="Company Name" />
+        </div>
+
+        <div class="form-group">
+          <label for="form-interest">Area of Interest</label>
+          <select id="form-interest" name="area-of-interest">
+            <option value="Leadership Development">Leadership Development</option>
+            <option value="Cultural Transformation">Cultural Transformation</option>
+            <option value="Operational Capability">Operational Capability</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="form-message">Message <span class="required">*</span></label>
+          <textarea id="form-message" name="message" rows="4" required placeholder="How can we help?"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-teal form-submit-btn">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="main-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo-col">
+          <div class="footer-logo-wrap">
+            <img src="images/Logo.PNG" alt="GDV Consultants" width="180" height="72" class="footer-logo-img" />
+          </div>
+          <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);max-width:200px;line-height:1.6;margin-top:4px;">
+            Empowering people. Driving growth. Building tomorrow.
+          </p>
+        </div>
+        <div class="footer-col" role="group">
+          <div class="footer-col-title">Quick Contact</div>
+          
+          <div class="footer-contact-item">
+            <a href="mailto:info@GDVConsultants.UK" style="color:rgba(255,255,255,0.75);">info@GDVConsultants.UK</a>
+          </div>
+        </div>
+        <div class="footer-col" role="navigation">
+          <div class="footer-col-title">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="index.html#who-we-are">About Us</a></li>
+            <li><a href="index.html#pillars">Services</a></li>
+            <li><a href="index.html?contact=true">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footer-year"></span> GDV Consultants. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+    
+    // Contact Modal Logic
+    const contactBtns = document.querySelectorAll('a[href="#contact-modal"]');
+    const modalOverlay = document.getElementById('contact-modal-overlay');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+
+    function openModal(e) {
+      if(e) e.preventDefault();
+      modalOverlay.classList.add('active');
+      modalOverlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('active');
+      setTimeout(() => {
+        modalOverlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }, 300);
+    }
+
+    contactBtns.forEach(btn => btn.addEventListener('click', openModal));
+    if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+    window.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+
+    // Intersection Observer for fade animations
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    fadeEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
