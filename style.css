@@ -1555,6 +1555,14 @@ ul { list-style: none; }
   margin-bottom: 20px;
 }
 
+.contact-form .referral-other-group[hidden] {
+  display: none;
+}
+
+.contact-form .referral-other-group {
+  margin-top: -8px;
+}
+
 .contact-form label {
   display: block;
   font-family: var(--font-display);

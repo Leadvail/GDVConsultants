@@ -445,6 +445,23 @@
         <input type="text" id="chem-org" name="organisation" placeholder="Company Name" />
       </div>
       <div class="form-group">
+        <label for="chem-referral">How did you hear about us? <span class="required">*</span></label>
+        <select id="chem-referral" name="how-did-you-hear" required>
+          <option value="" disabled selected>Please select an option...</option>
+          <option value="Google / Online Search">Google / Online Search</option>
+          <option value="LinkedIn">LinkedIn</option>
+          <option value="Colleague / Word of Mouth">Colleague / Word of Mouth</option>
+          <option value="Existing Client / Previous Training">Existing Client / Previous Training</option>
+          <option value="Industry Event / Conference">Industry Event / Conference</option>
+          <option value="Social Media">Social Media</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group referral-other-group" id="chem-referral-other-group" hidden>
+        <label for="chem-referral-other">Please specify <span class="required">*</span></label>
+        <input type="text" id="chem-referral-other" name="how-did-you-hear-other" placeholder="Tell us how you heard about us..." />
+      </div>
+      <div class="form-group">
         <label for="chem-message">What are your primary goals for this call? <span class="required">*</span></label>
         <textarea id="chem-message" name="message" rows="4" required placeholder="Tell me a bit about what you're looking to achieve..."></textarea>
       </div>
@@ -482,6 +499,23 @@
   window.addEventListener('click', (e) => {
     if (e.target === chemModal) closeChemModal();
   });
+
+  const chemReferralSelect = document.getElementById('chem-referral');
+  const chemReferralOtherGroup = document.getElementById('chem-referral-other-group');
+  const chemReferralOtherInput = document.getElementById('chem-referral-other');
+
+  if (chemReferralSelect && chemReferralOtherGroup && chemReferralOtherInput) {
+    chemReferralSelect.addEventListener('change', () => {
+      const isOther = chemReferralSelect.value === 'Other';
+      chemReferralOtherGroup.hidden = !isOther;
+      chemReferralOtherInput.required = isOther;
+      if (isOther) {
+        chemReferralOtherInput.focus();
+      } else {
+        chemReferralOtherInput.value = '';
+      }
+    });
+  }
 </script>
 
 <!-- FOOTER -->

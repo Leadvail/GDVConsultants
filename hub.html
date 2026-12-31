@@ -48,56 +48,23 @@
       margin-right: auto;
     }
 
-    .hub-video-placeholder {
+    .hub-video-embed {
       max-width: 1000px;
       margin: 0 auto;
       aspect-ratio: 16 / 9;
-      background: #e2e8f0;
+      background: var(--navy);
       border-radius: var(--radius-xl);
-      display: flex;
-      align-items: center;
-      justify-content: center;
       box-shadow: var(--shadow-lg);
       position: relative;
       overflow: hidden;
-      cursor: pointer;
-      transition: transform var(--transition), box-shadow var(--transition);
-    }
-    
-    .hub-video-placeholder:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-xl);
     }
 
-    .hub-video-placeholder::before {
-      content: '';
+    .hub-video-embed iframe {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(13,27,75,0.05), rgba(13,27,75,0.15));
-    }
-
-    .hub-play-btn {
-      width: 80px;
-      height: 80px;
-      background: var(--teal);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(26,188,176,0.4);
-      z-index: 1;
-      transition: transform var(--transition);
-    }
-
-    .hub-video-placeholder:hover .hub-play-btn {
-      transform: scale(1.1);
-    }
-
-    .hub-play-btn svg {
-      width: 32px;
-      height: 32px;
-      fill: var(--white);
-      margin-left: 4px; /* Optical alignment for play triangle */
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
 
     /* ── FILTER CONTROLS ──────────────── */
@@ -376,11 +343,14 @@
         A dedicated resource centre translating over 60 years of public sector command experience into practical tools for corporate excellence. Stream our latest podcast episodes, watch our technical vlogs, and read our strategic briefs on human factors and staff retention.
       </p>
       
-      <div class="hub-video-placeholder fade-up" style="transition-delay: 0.1s;">
-        <img src="images/hub_hero_video.jpg" alt="GDV Consultants Video" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;" />
-        <div class="hub-play-btn" style="position: relative; z-index: 2;">
-          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-        </div>
+      <div class="hub-video-embed fade-up" style="transition-delay: 0.1s;">
+        <iframe
+          src="https://www.youtube.com/embed/gRCnwlpsZqw?rel=0"
+          title="GDV Consultants Promotional Video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
       </div>
     </div>
   </section>

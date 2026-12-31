@@ -103,7 +103,7 @@
                 <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Slide 2: Coaching Services" data-slide="1">
                   <span class="carousel-dot-fill"></span>
                 </button>
-                <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Slide 3: Confidence in Delivery 2hr Session" data-slide="2">
+                <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Slide 3: Confidence in Delivery Face-to-Face Session" data-slide="2">
                   <span class="carousel-dot-fill"></span>
                 </button>
               </div>
@@ -147,13 +147,14 @@
                         Book a Session
                         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12 19 12"/><polyline points="13 6 19 12 13 18"/></svg>
                       </button>
-                      <span class="popular-meta-chip">Tailored to Your Role &amp; Board</span>
+                      <span class="popular-meta-chip">Free 15-minute chemistry call before committing</span>
                     </div>
                   </div>
 
                   <div class="popular-slide-highlights">
                     <div class="highlights-heading">What&rsquo;s Included</div>
                     <ul class="popular-features">
+                      <li>Free 15-minute chemistry call available before committing to the service</li>
                       <li>Live online mock interviews with actionable, real-time feedback</li>
                       <li>Competency, behavioural &amp; values-based answer structuring</li>
                       <li>Bespoke preparation matched to your target grade &amp; criteria</li>
@@ -205,7 +206,7 @@
                 </div>
               </article>
 
-              <!-- Slide 3: Confidence in Delivery (2hr Session) -->
+              <!-- Slide 3: Confidence in Delivery (Face-to-Face Session) -->
               <article class="carousel-slide" aria-roledescription="slide" aria-label="3 of 3">
                 <div class="popular-card popular-card--navy">
                   <div class="popular-slide-main">
@@ -218,21 +219,21 @@
                           <line x1="8" y1="23" x2="16" y2="23"/>
                         </svg>
                       </div>
-                      <span class="popular-tag popular-tag--navy">Development &bull; 2-Hour Intensive</span>
+                      <span class="popular-tag popular-tag--navy">Development &bull; Face-to-Face Session</span>
                     </div>
 
-                    <h2 class="popular-card-title">Confidence in Delivery <span class="popular-duration">2hr Session</span></h2>
+                    <h2 class="popular-card-title">Confidence in Delivery <span class="popular-duration">Face-to-Face Session</span></h2>
                     <p class="popular-card-desc">
-                      A focused, high-impact 2-hour session built to elevate your executive presence, vocal clarity, and authority—so you can hold the room and communicate decisively under scrutiny.
+                      A practical, high-impact face-to-face session built to elevate your executive presence, vocal clarity, and authority—so you can hold the room and communicate decisively under scrutiny.
                     </p>
 
                     <div class="popular-card-actions">
-                      <button type="button" class="btn btn-outline-navy popular-cta-btn" data-enquiry="Confidence in Delivery (2hr Session)">
-                        Book 2hr Session
+                      <button type="button" class="btn btn-outline-navy popular-cta-btn" data-enquiry="Confidence in Delivery (Face-to-Face Session)">
+                        Book a Session
                         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12 19 12"/><polyline points="13 6 19 12 13 18"/></svg>
                       </button>
                       <a href="confidence-delivery.html" class="popular-secondary-link">
-                        View full masterclass details &rarr;
+                        View full course details &rarr;
                       </a>
                     </div>
                   </div>
@@ -682,12 +683,31 @@
           <select id="form-interest" name="area-of-interest">
             <option value="Online Interview Preparation Sessions">Online Interview Preparation Sessions</option>
             <option value="Coaching Services">Coaching Services</option>
-            <option value="Confidence in Delivery (2hr Session)">Confidence in Delivery (2hr Session)</option>
+            <option value="Confidence in Delivery (Face-to-Face Session)">Confidence in Delivery (Face-to-Face Session)</option>
             <option value="Leadership Development">Leadership Development</option>
             <option value="Cultural Transformation">Cultural Transformation</option>
             <option value="Operational Capability">Operational Capability</option>
             <option value="Other">Other</option>
           </select>
+        </div>
+
+        <div class="form-group">
+          <label for="form-referral">How did you hear about us? <span class="required">*</span></label>
+          <select id="form-referral" name="how-did-you-hear" required>
+            <option value="" disabled selected>Please select an option...</option>
+            <option value="Google / Online Search">Google / Online Search</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="Colleague / Word of Mouth">Colleague / Word of Mouth</option>
+            <option value="Existing Client / Previous Training">Existing Client / Previous Training</option>
+            <option value="Industry Event / Conference">Industry Event / Conference</option>
+            <option value="Social Media">Social Media</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group referral-other-group" id="form-referral-other-group" hidden>
+          <label for="form-referral-other">Please specify <span class="required">*</span></label>
+          <input type="text" id="form-referral-other" name="how-did-you-hear-other" placeholder="Tell us how you heard about us..." />
         </div>
 
         <div class="form-group">
@@ -1143,6 +1163,24 @@
     window.addEventListener('click', (e) => {
       if (e.target === modalOverlay) closeModal();
     });
+
+    // Referral "Other" field toggle
+    const referralSelect = document.getElementById('form-referral');
+    const referralOtherGroup = document.getElementById('form-referral-other-group');
+    const referralOtherInput = document.getElementById('form-referral-other');
+
+    if (referralSelect && referralOtherGroup && referralOtherInput) {
+      referralSelect.addEventListener('change', () => {
+        const isOther = referralSelect.value === 'Other';
+        referralOtherGroup.hidden = !isOther;
+        referralOtherInput.required = isOther;
+        if (isOther) {
+          referralOtherInput.focus();
+        } else {
+          referralOtherInput.value = '';
+        }
+      });
+    }
 
     // Check URL for contact trigger
     if (window.location.search.includes('contact=true')) {
